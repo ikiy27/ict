@@ -1,32 +1,32 @@
 <?php
+
 namespace App\Helpers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
-
-if (!function_exists('hasPermissionAccess')) {
-    /**
-     * Check if current user's role has access to a specific module and action
-     *
-     * @param string $moduleName
-     * @param int $actionId
-     * @return bool
-     */
-    function hasPermissionAccess($moduleName, $actionId)
+/**
+ * Helper capaian peranan untuk mod antara muka e-JPICT.
+ * Menggunakan sesi (tanpa pangkalan data).
+ */
+class AccessHelper
+{
+    /** Modul yang boleh diakses mengikut peranan */
+    public static function aksesPeranan($peranan)
     {
-        $user = Auth::user();
-        if (!$user) return false;
+        $semua = [
+            'dashboard', 'kehadiran', 'sejarah', 'mesyuarat', 'ahli',
+            'laporan', 'pentadbiran',
+        ];
 
-        $permission = DB::table('permissions')
-            ->where('name', $moduleName)
-            ->first();
+        return match ($peranan) {
+            'superadmin' => $semua,
+            'urussetia' => ['dashboard', 'kehadiran', 'sejarah', 'mesyuarat', 'ahli', 'laporan'],
+            'ahli' => ['dashboard', 'kehadiran', 'sejarah'],
+            'pengurusan' => ['dashboard', 'laporan'],
+            default => ['dashboard'],
+        };
+    }
 
-        if (!$permission) return false;
-
-        return DB::table('peranan_akses')
-            ->where('role_id', $user->role_id)
-            ->where('permission_id', $permission->id)
-            ->where('action_id', $actionId)
-            ->exists();
+    public static function boleh($peranan, $modul)
+    {
+        return in_array($modul, self::aksesPeranan($peranan), true);
     }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <!-- Placeholder identiti Kementerian Dalam Negeri - ganti dengan aset rasmi -->
+  <circle cx="70" cy="70" r="64" fill="#0b2447" stroke="#c8a44d" stroke-width="6"/>
+  <path d="M70 22 L78 46 L104 46 L83 61 L91 86 L70 70 L49 86 L57 61 L36 46 L62 46 Z" fill="#c8a44d"/>
+  <path d="M30 100 Q70 118 110 100" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="34" cy="44" r="6" fill="#ffffff"/>
+  <circle cx="108" cy="44" r="6" fill="#ffffff"/>
+</svg>

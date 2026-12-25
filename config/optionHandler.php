@@ -3,24 +3,32 @@
 return [
     // Status descriptions
     'status' => [
-        1 => 'Baru',
-        2 => 'Diluluskan',
-        3 => 'Ditolak',
-        4 => 'Dibatalkan',
+        1 => 'BARU',
+        2 => 'DALAM PROSES',
+        3 => 'SELESAI',
+        4 => 'DITUTUP',
     ],
 
     'actions' => [
-        1 => 'Tambah',
-        2 => 'Kemaskini',
-        3 => 'Lihat',
-        4 => 'Hapus',
+        1 => 'LIHAT',
+        2 => 'TAMBAH',
+        3 => 'KEMASKINI',
+        4 => 'PADAM',
+    ],
+
+    'actions_rev' => [
+        'LIHAT' => 1,
+        'TAMBAH' => 2,
+        'KEMASKINI' => 3,
+        'PADAM' => 4,
     ],
 
     // User roles
     'roles' => [
-        'admin' => 'Administrator',
-        'manager' => 'Manager',
-        'user' => 'User',
+        'admin' => 'Pentadbir',
+        'jj' => 'Jurutera Jalan',
+        'ck' => 'Kerani',
+        'user' => 'Pengguna',
     ],
 
     // Priorities

@@ -16,3 +16,9 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+*.zip
+server.log
+logtail.txt
+loghead.txt
+probe*.txt
+dash.html

@@ -1,78 +1,41 @@
 <?php
 
+use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\UserControlController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\NavigationController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\AuditLogController;
-use App\Http\Controllers\SuratPermohonanController;
-use App\Http\Controllers\PermohonanProjekController;
-use App\Http\Controllers\KelulusanController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\PermissionController;
 
+/*
+|--------------------------------------------------------------------------
+| e-JPICT KDN - Antara muka mod demonstrasi (tanpa pangkalan data)
+|--------------------------------------------------------------------------
+*/
 
-// Routes available before login
-Route::get('/', function () {
-    return view('auth.login');
-});
+Route::get('/', [SiteController::class, 'loginForm'])->name('login');
+Route::post('/login', [SiteController::class, 'login'])->name('login.post');
+Route::get('/logout', [SiteController::class, 'logout'])->name('logout');
 
-// Authentication Routes 
-Auth::routes();
+Route::get('/dashboard', [SiteController::class, 'dashboard'])->name('dashboard');
 
-// Route::post('/login', [LoginController::class, 'login'])->name('login');
-// Route::get('/logout', [LoginController::class, 'logout'])->name('logout1');
+// Modul pendaftaran kehadiran (pautan/QR mesyuarat)
+Route::get('/kehadiran/daftar', [SiteController::class, 'daftarKehadiran'])->name('kehadiran.daftar');
 
-// Route groups for authenticated users with dynamic database middleware
-Route::middleware(['auth'])->group(function () {
+// Modul sejarah kehadiran ahli
+Route::get('/sejarah', [SiteController::class, 'sejarah'])->name('sejarah');
 
-    // Route::get('/home', [HomeController::class, 'index'])->name('home')->middleware('dbConnCheck');
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Modul pengurusan mesyuarat
+Route::get('/mesyuarat', [SiteController::class, 'mesyuaratIndex'])->name('mesyuarat.index');
+Route::get('/mesyuarat/baharu', [SiteController::class, 'mesyuaratCreate'])->name('mesyuarat.create');
+Route::get('/mesyuarat/{id}', [SiteController::class, 'mesyuaratShow'])->name('mesyuarat.show');
 
-    // Route::get('/register', [RegisterController::class, 'register'])->name('register');
-    Route::resource('suratPermohonan', SuratPermohonanController::class);
-    Route::resource('permohonanProjek', PermohonanProjekController::class);
-    Route::get('/milestone/{id}', [PermohonanProjekController::class, 'showMilestone'])->name('milestone.show');
-    Route::post('/milestone/{id}', [PermohonanProjekController::class, 'storeMilestone'])->name('milestone.store');
-    // Route::put('/milestone/{id}', [PermohonanProjekController::class, 'updateMilestone'])->name('milestone.update');
-    Route::delete('/milestone/{id}', [PermohonanProjekController::class, 'destroyMilestone'])->name('milestone.destroy');
+// Modul pengurusan ahli JPICT
+Route::get('/ahli', [SiteController::class, 'ahliIndex'])->name('ahli.index');
+Route::get('/ahli/baharu', [SiteController::class, 'ahliCreate'])->name('ahli.create');
+Route::get('/ahli/parameter', [SiteController::class, 'ahliParameter'])->name('ahli.parameter');
 
-    Route::resource('kelulusan', KelulusanController::class);
-    Route::put('/kelulusan/{id}/update-status', [KelulusanController::class, 'updateStatus'])->name('kelulusan.updateStatus');
+// Modul laporan
+Route::get('/laporan', [SiteController::class, 'laporanIndex'])->name('laporan.index');
+Route::get('/laporan/cetak', [SiteController::class, 'laporanCetak'])->name('laporan.cetak');
 
-    Route::group(['prefix' => 'report', 'as' => 'report.'], function () {
-        Route::get('/index', [ReportController::class, 'index'])->name('index');
-        Route::post('/laporan', [ReportController::class, 'laporan'])->name('laporan');
-    });
-
-    Route::group(['prefix' => 'user', 'as' => 'user.'], function () {
-        Route::get('/index', [UserController::class, 'index'])->name('index');
-        Route::get('create', [UserController::class, 'create'])->name('create');
-        Route::post('store', [UserController::class, 'store'])->name('store');
-        Route::get('/edit/{id}', [UserController::class, 'edit'])->name('edit');
-        Route::put('/update/{id}', [UserController::class, 'update'])->name('update');
-    });
-
-    Route::group(['prefix' => 'auditLog', 'as' => 'auditLog.'], function () {
-        Route::get('/index', [AuditLogController::class, 'index'])->name('index');
-        Route::get('/show/{id}', [AuditLogController::class, 'show'])->name('show');
-        // Route::get('/edit/{id}', [AuditLogController::class, 'edit'])->name('edit');
-        // Route::put('/update/{id}', [AuditLogController::class, 'update'])->name('update');
-    });
-
-    Route::resource('role', RoleController::class);
-    Route::resource('permission', PermissionController::class);
-
-    // Extra for assigning permissions to role
-    Route::get('role/{id}/permissions', [RoleController::class, 'editPermissions'])->name('role.editPermissions');
-    Route::put('role/{id}/permissions', [RoleController::class, 'updatePermissions'])->name('role.updatePermissions');
-
-    Route::post('/surat-permohonan/{id}/progress', [SuratPermohonanController::class, 'storeProgress'])->name('progress.store');
-
-});
-
+// Pentadbiran sistem (Super Admin)
+Route::get('/pentadbiran/pengguna', fn () => app(SiteController::class)->pentadbiran('pengguna'))->name('pentadbiran.pengguna');
+Route::get('/pentadbiran/konfigurasi', fn () => app(SiteController::class)->pentadbiran('konfigurasi'))->name('pentadbiran.konfigurasi');
+Route::get('/pentadbiran/audit', fn () => app(SiteController::class)->pentadbiran('audit'))->name('pentadbiran.audit');

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <!-- Placeholder Jata Negara - ganti dengan aset rasmi daripada pentadbir -->
+  <path d="M60 6 L106 22 V74 C106 104 84 124 60 134 C36 124 14 104 14 74 V22 Z"
+        fill="#0b2447" stroke="#c8a44d" stroke-width="5"/>
+  <path d="M60 20 L94 32 V72 C94 95 78 111 60 119 C42 111 26 95 26 72 V32 Z"
+        fill="#ffffff"/>
+  <circle cx="60" cy="66" r="18" fill="none" stroke="#c8a44d" stroke-width="4"/>
+  <path d="M60 48 L63 58 L74 58 L65 65 L68 76 L60 69 L52 76 L55 65 L46 58 L57 58 Z" fill="#0b2447"/>
+  <rect x="40" y="92" width="40" height="5" rx="2" fill="#c8a44d"/>
+  <rect x="48" y="102" width="24" height="5" rx="2" fill="#0b2447"/>
+</svg>
