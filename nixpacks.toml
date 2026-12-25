@@ -3,7 +3,7 @@ PHP_VERSION = "8.2"
 
 [phases.install]
 cmds = [
-    "composer install --no-dev --optimize-autoloader --no-interaction --no-progress"
+    "composer install --no-dev --optimize-autoloader --no-interaction --no-progress --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip"
 ]
 
 [phases.build]
